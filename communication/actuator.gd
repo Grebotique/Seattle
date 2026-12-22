@@ -49,17 +49,17 @@ func _on_jump_bootloader_pressed() -> void:
 	bl_packet.get_bootloader_jump().set_discriminator(discriminator)
 	connection.send_packet(bl_packet)
 
-func on_get_pid(loop: proto.PIDData.Loop):
+func on_get_pid(loop: PIDSetting):
 	var packet = proto.gd_esp_packet.new()
 	var pid = packet.new_PID()
-	pid.set_loop_id(loop)
+	pid.set_loop_id(pids.find_key(loop))
 	pid.set_motor_index(discriminator)
 	connection.send_packet(packet)
 
-func on_set_pid(loop: proto.PIDData.Loop, P, I, D, limit, ramp, lowpass):
+func on_set_pid(loop: PIDSetting, P:float, I:float, D:float, limit:float, ramp:float, lowpass:float):
 	var packet = proto.gd_esp_packet.new()
 	var pid = packet.new_PID()
-	pid.set_loop_id(loop)
+	pid.set_loop_id(pids.find_key(loop))
 	pid.set_motor_index(discriminator)
 	var settings = pid.new_settings()
 	settings.set_P(P)

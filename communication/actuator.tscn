@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c0e77cihktl0c"]
 
-[ext_resource type="Script" uid="uid://ca0gqg5cxslm4" path="res://robot/actuator.gd" id="1_nei7j"]
+[ext_resource type="Script" uid="uid://ca0gqg5cxslm4" path="res://communication/actuator.gd" id="1_nei7j"]
 
 [node name="HBoxContainer" type="VBoxContainer" unique_id=552834154]
 anchors_preset = 15

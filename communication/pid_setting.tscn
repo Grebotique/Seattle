@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b7wm25houi0pj"]
 
-[ext_resource type="Script" uid="uid://cndnei5qyi1vs" path="res://robot/pid_setting.gd" id="1_rr0mw"]
+[ext_resource type="Script" uid="uid://cndnei5qyi1vs" path="res://communication/pid_setting.gd" id="1_rr0mw"]
 
 [node name="pid" type="VBoxContainer" unique_id=390895096]
 script = ExtResource("1_rr0mw")
@@ -74,3 +74,4 @@ size_flags_horizontal = 3
 text = "Upload values"
 
 [connection signal="pressed" from="buttons/get" to="." method="_on_get_pressed"]
+[connection signal="pressed" from="buttons/set" to="." method="_on_set_pressed"]

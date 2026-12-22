@@ -36,6 +36,13 @@ func decode_i8f2d14(data: PackedByteArray, offset:int, point: DisplayPoint) -> D
 	point.flags = distance_flags & 0b11
 	point.distance = (distance_flags >> 2)
 	return point
+func decode_f2i8d14(data: PackedByteArray, offset:int, point: DisplayPoint) -> DisplayPoint:
+	var intflags = data.decode_u16(offset)
+	point.flags = intflags & 0b11
+	point.intensity = (intflags >> 2) & 0xff
+	var distint = data.decode_u16(offset+1)
+	point.distance = (distint >> 2)
+	return point
 
 func angle_filter(test_angle, start_angle, end_angle):
 	if start_angle < end_angle: #normal case
@@ -78,6 +85,9 @@ func on_lidar_data(packet: proto.esp_gd_packet):
 			"I8F2D14":
 				bytes_per_point = 3
 				decode_function = decode_i8f2d14
+			"F2I8D14":
+				bytes_per_point = 3
+				decode_function = decode_f2i8d14
 			_:
 				push_error("Could not parse lidar data format %s!" % format)
 				breakpoint
@@ -157,5 +167,5 @@ func _draw() -> void:
 		for i in num_points:
 			var point := display_points[i]
 			coords[i] = center + point.distance * dist_to_px * Vector2.from_angle(point.angle)
-			colors[i] = Color.RED if point.flags else Color.from_hsv(1/3.0,1,sqrt(point.intensity/128.0))
+			colors[i] = Color.RED if point.flags else Color.from_hsv(1/3.0,1,sqrt(point.intensity/255.0))
 		draw_polyline_colors(coords, colors, 2)
