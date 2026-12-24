@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="vision_connection_client" format=3 uid="uid://bcutus2iut7u0"]
+
+[ext_resource type="Script" uid="uid://dw46yphq5u1wu" path="res://communication/vision_client.gd" id="1_44x6a"]
+[ext_resource type="Resource" uid="uid://d0tvpahpgupq7" path="res://communication/connections/to_vision.tres" id="1_xv231"]
+
+[resource]
+script = ExtResource("1_44x6a")
+hostname = "localhost"
+port = 58009
+host = ExtResource("1_xv231")
+metadata/_custom_type_script = "uid://dw46yphq5u1wu"
