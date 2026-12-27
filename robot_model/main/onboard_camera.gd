@@ -23,6 +23,8 @@ func _ready() -> void:
 	RenderingServer.viewport_attach_camera(viewport, get_camera_rid())
 	if save_pictures_to_disk:
 		DirAccess.open("user://").make_dir("onboard")
+	if opencv_connection.get_state() == ENetPacketPeer.PeerState.STATE_CONNECTED:
+		_on_connection()
 	opencv_connection.peer.connected.connect(_on_connection)
 
 func _process(delta: float) -> void:
@@ -43,7 +45,7 @@ func _on_connection():
 	print("Requesting camera object creation on OpenCV with size ", CanvasSize)
 	var message = opencv_connection.proto.gd_ocv.new()
 	var camsim = message.new_camera_from_simulation()
-	camsim.set_vfov(fov)
+	camsim.set_vfov(deg_to_rad(fov))
 	camsim.set_width(CanvasSize.x)
 	camsim.set_height(CanvasSize.y)
 	camsim.set_source_name(name)

@@ -53,9 +53,11 @@ func find_peer_by_connection(connection:ENetPacketPeer) -> int:
 	)
 	return index
 
+var last_service_noevent = false
 #Fetch packets for enet and dispatch to peers
 func process_packets() -> void:
-	var data := econn.service(100)
+	var data := econn.service(1 if last_service_noevent else 1)
+	last_service_noevent = false
 	var eventType :ENetConnection.EventType = data[0]
 	var netpeer :ENetPacketPeer = data[1]
 	match eventType:
@@ -73,6 +75,8 @@ func process_packets() -> void:
 			peers.remove_at(peer_idx)
 			printerr("Connection to %s:%d lost" % [netpeer.get_remote_address(), netpeer.get_remote_port()])
 			peer.disconnected.emit()
+		ENetConnection.EventType.EVENT_NONE:
+			last_service_noevent = true
 
 #Check DNS resolution to find the ip corresponding to the address given
 func process_ip_resolution():
