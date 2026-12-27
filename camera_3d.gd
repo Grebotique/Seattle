@@ -7,7 +7,7 @@ extends Camera3D
 @export var linear_sensitivity = 1
 @export var orbit_distance = 2
 
-var look_rotation: Vector2 = Vector2(0, -0.1)
+var look_rotation: Vector2 = Vector2(0, -0.4)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("orbit_toggle"):

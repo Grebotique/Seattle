@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ca0ssv4yvakpg"]
+
+[ext_resource type="PackedScene" uid="uid://dnlc5kmudjecp" path="res://robot_model/main/chassis.glb" id="1_jl4lc"]
+[ext_resource type="Script" uid="uid://duth5ad2yhnae" path="res://robot_model/main/robot.gd" id="2_s2ygb"]
+[ext_resource type="Script" uid="uid://irtbemok3ofe" path="res://robot_model/main/onboard_camera.gd" id="3_wekfv"]
+[ext_resource type="Resource" uid="uid://bcutus2iut7u0" path="res://communication/connections/local_vision.tres" id="4_n2kqa"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_s2ygb"]
+friction = 0.1
+
+[node name="RigidBody3D" unique_id=1750395824 instance=ExtResource("1_jl4lc")]
+mass = 10.0
+physics_material_override = SubResource("PhysicsMaterial_s2ygb")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.15, 0)
+can_sleep = false
+continuous_cd = true
+script = ExtResource("2_s2ygb")
+
+[node name="OnboardCamera" type="Camera3D" parent="." index="12" unique_id=2021703674]
+transform = Transform3D(-1, 5.0143647e-08, -7.161255e-08, 0, 0.81915206, 0.57357645, 8.742278e-08, 0.57357645, -0.81915206, 0, 0.3, 0.05)
+near = 0.01
+far = 10.0
+script = ExtResource("3_wekfv")
+opencv_connection = ExtResource("4_n2kqa")
+
+[node name="Window" type="Window" parent="OnboardCamera" index="0" unique_id=2105749034]
+oversampling_override = 1.0
+title = "Robot camera"
+size = Vector2i(1280, 800)
+unresizable = true
+
+[connection signal="close_requested" from="OnboardCamera/Window" to="OnboardCamera" method="_on_window_close_requested"]

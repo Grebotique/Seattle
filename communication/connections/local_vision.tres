@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_44x6a")
 hostname = "localhost"
-port = 58009
+port = 50666
 host = ExtResource("1_xv231")
 metadata/_custom_type_script = "uid://dw46yphq5u1wu"

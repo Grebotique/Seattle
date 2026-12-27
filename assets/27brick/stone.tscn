@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://gey18lfwknh4"]
+
+[ext_resource type="PackedScene" uid="uid://coikmb18k872m" path="res://assets/27brick/stone.glb" id="1_xw10p"]
+
+[node name="stone" unique_id=361914002 instance=ExtResource("1_xw10p")]
+
+[node name="collision" parent="." index="0" unique_id=1732990960]
+continuous_cd = true
